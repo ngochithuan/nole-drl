@@ -41,8 +41,8 @@ function PostCard({ post, compact = false, full = false }) {
     <article className="post-card">
       <header className="post-header">
         <div className="post-avatar">{name.charAt(0)}</div>
-        <div>
-          <a className="post-author" href={post.user?.profileUrl} target="_blank" rel="noreferrer">
+        <div className="post-meta">
+          <a className="post-author" href={post.user?.profileUrl} target="_blank" rel="noreferrer" title={name}>
             {name}
           </a>
           <a className="post-time" href={post.url} target="_blank" rel="noreferrer" title={dateFormatter.format(date)}>

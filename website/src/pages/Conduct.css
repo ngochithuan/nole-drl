@@ -46,6 +46,17 @@
   margin: 0;
 }
 
+/* Page name on one line so every header (and avatar) sits at the same height */
+.post-grid .post-meta {
+  min-width: 0;
+}
+
+.post-grid .post-author {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 .post-grid .post-text {
   flex-grow: 1;
 }
