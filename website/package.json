@@ -14,7 +14,7 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "copy-posts": "cp ../data/post.json public/post.json",
+    "copy-posts": "test -f ../data/posts_short.json && cp ../data/posts_short.json public/available_posts.json || echo \"No ../data/posts_short.json, keeping public/available_posts.json\"",
     "prestart": "npm run copy-posts",
     "start": "react-scripts start",
     "prebuild": "npm run copy-posts",

@@ -1,0 +1,61 @@
+.view-toggle {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin: 0 16px 16px;
+}
+
+.view-toggle button {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card-background);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.view-toggle button:hover {
+  background: var(--card-hover);
+}
+
+.view-toggle button.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--main);
+  font-weight: 600;
+}
+
+/* List: one centered column */
+.post-list .post-card {
+  margin: 0 22.5% 16px;
+}
+
+/* Grid: cards fill left to right, then top to bottom; cards in a row share the same height */
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  padding: 0 16px;
+}
+
+.post-grid .post-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.post-grid .post-text {
+  flex-grow: 1;
+}
+
+@media (max-width: 979px) {
+  .post-list .post-card {
+    margin: 0 0 16px;
+  }
+
+  .post-grid {
+    padding: 0;
+  }
+}

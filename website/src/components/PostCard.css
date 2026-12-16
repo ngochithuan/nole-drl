@@ -1,7 +1,6 @@
 .post-card {
-  margin-bottom: 16px;
-  margin-left: 22.5%;
-  margin-right: 22.5%;
+  box-sizing: border-box;
+  min-width: 0;
   padding: 12px 16px;
   border-radius: 8px;
   background: var(--card-background);

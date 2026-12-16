@@ -1,0 +1,46 @@
+.post-modal {
+  width: min(680px, calc(100vw - 32px));
+  max-height: calc(100vh - 64px);
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  overflow: visible;
+}
+
+.post-modal::backdrop {
+  background: #000000b3;
+}
+
+.post-modal-body {
+  position: relative;
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  border-radius: 10px;
+  background: var(--card-background);
+}
+
+.post-modal-body .post-card {
+  margin: 0;
+  box-shadow: none;
+}
+
+.post-modal-close {
+  position: sticky;
+  top: 8px;
+  float: right;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  margin: 8px 8px 0 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--card-hover);
+  color: var(--text);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.post-modal-close:hover {
+  background: var(--border);
+}

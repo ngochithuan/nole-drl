@@ -1,8 +1,11 @@
 import { useState } from 'react';
 
+import PostModal from './PostModal';
+
 import './PostCard.css';
 
 const PREVIEW_LENGTH = 400;
+const COMPACT_PREVIEW_LENGTH = 133; // grid view: 2/3 of the earlier 200
 
 const dateFormatter = new Intl.DateTimeFormat('vi-VN', {
   dateStyle: 'long',
@@ -21,14 +24,18 @@ function formatRelativeTime(date) {
   return dateFormatter.format(date);
 }
 
-function PostCard({ post }) {
+// compact: grid view, "Xem thêm" opens the whole post in a popup instead of expanding the card
+// full: show the whole text with no toggle (used inside the popup)
+function PostCard({ post, compact = false, full = false }) {
   const [expanded, setExpanded] = useState(false);
+  const [popupOpen, setPopupOpen] = useState(false);
 
   const date = new Date(post.timestamp);
   const name = post.user?.name || 'Không rõ';
   const text = post.text || '';
-  const isLong = text.length > PREVIEW_LENGTH;
-  const shownText = isLong && !expanded ? `${text.slice(0, PREVIEW_LENGTH)}…` : text;
+  const previewLength = compact ? COMPACT_PREVIEW_LENGTH : PREVIEW_LENGTH;
+  const isLong = !full && text.length > previewLength;
+  const shownText = isLong && !expanded ? `${text.slice(0, previewLength)}…` : text;
 
   return (
     <article className="post-card">
@@ -48,7 +55,11 @@ function PostCard({ post }) {
         <p className="post-text">
           {shownText}
           {isLong && (
-            <button className="post-toggle" onClick={() => setExpanded(!expanded)}>
+            <button
+              type="button"
+              className="post-toggle"
+              onClick={() => (compact ? setPopupOpen(true) : setExpanded(!expanded))}
+            >
               {expanded ? ' Ẩn bớt' : ' Xem thêm'}
             </button>
           )}
@@ -60,6 +71,12 @@ function PostCard({ post }) {
       <footer className="post-footer">
         <a href={post.url} target="_blank" rel="noreferrer">Xem trên Facebook</a>
       </footer>
+
+      {popupOpen && (
+        <PostModal onClose={() => setPopupOpen(false)}>
+          <PostCard post={post} full />
+        </PostModal>
+      )}
     </article>
   );
 }
