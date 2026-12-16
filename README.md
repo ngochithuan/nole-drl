@@ -1,5 +1,14 @@
 # soda-tdtu
 
+## stack
+ReactJS, Python
+
+Deploy:
+  UI: Cloudflare Pages
+  BE:
+  Scraper: GitHub Actions
+  DB + Backend: Supabase
+
 ## Setup
 ```bash
 python -m venv venv && source venv/bin/activate
