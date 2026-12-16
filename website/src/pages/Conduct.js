@@ -5,7 +5,7 @@ import { useStoredState } from '../storage';
 import './Conduct.css';
 
 const VIEWS = [
-  { value: 'list', label: '☰ Danh sách' },
+  { value: 'list', label: '☰ Bài viết' },
   { value: 'grid', label: '▦ Lưới' },
 ];
 
