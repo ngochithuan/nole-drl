@@ -6,14 +6,20 @@ Current accuracy: 0.8983050847457628
 ReactJS, Python
 
 Deploy:
+
   UI: Cloudflare Pages
+
   BE:
+
   Scraper: GitHub Actions
+
   DB + Backend: Supabase
 
 ## Note
 true:  10 posts
+
 maybe:  8
+
 false: 15
 
 ## Setup
