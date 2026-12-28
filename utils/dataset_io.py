@@ -1,7 +1,7 @@
 """Đọc file dataset.csv (định dạng tự gõ, không phải CSV chuẩn).
 
-Cột `content` được bọc trong "..." nhưng dấu " bên trong không được escape,
-xuống dòng là chữ "\\n". Vì vậy mỗi dòng được tách bằng regex neo vào 4 cột cuối.
+Cột `text` được bọc trong "..." nhưng dấu " bên trong không được escape,
+xuống dòng là chữ "\\n". Vì vậy mỗi dòng được tách ở dấu phẩy cuối cùng (label không chứa dấu phẩy).
 """
 import re
 from pathlib import Path
@@ -10,24 +10,19 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / 'data'
 DATASET_FILE = DATA_DIR / 'dataset.csv'
 
-COLUMNS = ['content', 'event_time', 'location', 'participant', 'output']
+COLUMNS = ['text', 'label']
 
+# Mốc / khoảng thời gian dạng "[HH:MM ]DD/MM/YYYY[ - ...]", giữ lại để trích thời gian sự kiện sau này
 DT = r'(?:\d{1,2}:\d{2} )?\d{1,2}/\d{1,2}/\d{4}'
-SPAN = rf'{DT}(?: *[-–] *{DT})?'               # mốc hoặc khoảng "bắt đầu - kết thúc"
+SPAN = rf'{DT}(?: *[-–] *{DT})?'
 
-ROW = re.compile(
-    r'^(.*), *(?:[Tt]ừ +)?'                    # content (bỏ qua dấu cách / chữ "Từ" thừa trước event_time)
-    rf'((?:{SPAN}(?: ?; ?{SPAN})*)?),'         # event_time: rỗng, hoặc một/nhiều SPAN cách nhau bởi ";"
-    r'("(?:[^"]|"")*"|[^,"]*),'                # location
-    r'("(?:[^"]|"")*"|[^,"]*),'                # participant
-    r'([^,]*)$'                                # output
-)
+ROW = re.compile(r'^(.*),([^,]*)$')            # text, label
 
 
-def unquote_content(content):
-    if content.startswith('"') and content.endswith('"'):
-        return content[1:-1]
-    return content
+def unquote_text(text):
+    if text.startswith('"') and text.endswith('"'):
+        return text[1:-1]
+    return text
 
 
 def iter_lines(path):
@@ -48,12 +43,6 @@ def load_dataset(path=DATASET_FILE):
         if not m:
             print(f'Dòng {i} sai định dạng')
             continue
-        content, event_time, location, participant, output = m.groups()
-        rows.append({
-            'content': unquote_content(content),
-            'event_time': event_time or None,
-            'location': location.strip().strip('"').replace('""', '"'),
-            'participant': participant.strip().strip('"').replace('""', '"'),
-            'output': output.strip(),
-        })
+        text, label = m.groups()
+        rows.append({'text': unquote_text(text), 'label': label.strip()})
     return pd.DataFrame(rows, columns=COLUMNS)

@@ -2,9 +2,9 @@ import re
 import unicodedata
 
 try:
-    from utils.dataset_io import DATA_DIR, iter_lines, unquote_content
+    from utils.dataset_io import DATA_DIR, iter_lines, unquote_text
 except ImportError:  # chạy trực tiếp: python utils/preprocess.py
-    from dataset_io import DATA_DIR, iter_lines, unquote_content
+    from dataset_io import DATA_DIR, iter_lines, unquote_text
 
 EMOJI = re.compile(
     '[\U0001F000-\U0001FAFF'    # emoji, biểu tượng
@@ -34,8 +34,8 @@ def preprocess_file(folder=DATA_DIR, input_name='dataset.csv', output_name='data
         if not m:
             print(f'Dòng {i} sai định dạng, bỏ qua')
             continue
-        content = preprocess(unquote_content(m.group(1))).replace('\n', '\\n')
-        out.append(f'"{content}",{line[m.start(2):]}')
+        text = preprocess(unquote_text(m.group(1))).replace('\n', '\\n')
+        out.append(f'"{text}",{line[m.start(2):]}')
 
     with open(folder / output_name, 'w', encoding='utf-8') as f:
         f.write('\n'.join(out) + '\n')
