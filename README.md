@@ -1,5 +1,7 @@
 # soda-tdtu
 
+Current accuracy: 0.8983050847457628
+
 ## Stack
 ReactJS, Python
 
