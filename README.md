@@ -1,6 +1,6 @@
 # soda-tdtu
 
-## stack
+## Stack
 ReactJS, Python
 
 Deploy:
@@ -8,6 +8,11 @@ Deploy:
   BE:
   Scraper: GitHub Actions
   DB + Backend: Supabase
+
+## Note
+true:  10 posts
+maybe:  8
+false: 15
 
 ## Setup
 ```bash
