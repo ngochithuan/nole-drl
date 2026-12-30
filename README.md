@@ -11,7 +11,7 @@ Accuracy:
 0.8834951456310680  laodongvacongdoan
 0.9082568807339450  K.MTBHLD
 0.8918918918918919  MTCN (too few post, consider remove from page list)
-
+0.8632478632478633  qtkd.tdt
 
 ## Stack
 ReactJS, Python
@@ -50,6 +50,8 @@ cd website && npm start          # copy data/posts_short.json -> public/availabl
 
 ## scrape
 18:00 - 2post/page (at first)
+
+change to: get all new posts since last time get posts (to reduce miss or delay posts when page post more than I scarp)
 
 -> log each time scrape
 [18:00:00 - dd:mm:YYYY] - get x post(s)
