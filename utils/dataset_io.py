@@ -1,7 +1,8 @@
 """Đọc file dataset.csv (định dạng tự gõ, không phải CSV chuẩn).
 
 Cột `text` được bọc trong "..." nhưng dấu " bên trong không được escape,
-xuống dòng là chữ "\\n". Vì vậy mỗi dòng được tách ở dấu phẩy cuối cùng (label không chứa dấu phẩy).
+xuống dòng là chữ "\\n". Vì vậy mỗi dòng được tách ở hai dấu phẩy cuối cùng (page và label không chứa dấu phẩy).
+`page` là slug trang Facebook (vd. it.tdtu.edu.vn), hoặc "unknown" nếu chưa rõ. Không dùng làm feature.
 """
 import re
 from pathlib import Path
@@ -10,13 +11,13 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / 'data'
 DATASET_FILE = DATA_DIR / 'dataset.csv'
 
-COLUMNS = ['text', 'label']
+COLUMNS = ['text', 'page', 'label']
 
 # Mốc / khoảng thời gian dạng "[HH:MM ]DD/MM/YYYY[ - ...]", giữ lại để trích thời gian sự kiện sau này
 DT = r'(?:\d{1,2}:\d{2} )?\d{1,2}/\d{1,2}/\d{4}'
 SPAN = rf'{DT}(?: *[-–] *{DT})?'
 
-ROW = re.compile(r'^(.*),([^,]*)$')            # text, label
+ROW = re.compile(r'^(.*),([\w.-]+),([^,]*)$')  # text, page, label
 
 
 def unquote_text(text):
@@ -43,6 +44,6 @@ def load_dataset(path=DATASET_FILE):
         if not m:
             print(f'Dòng {i} sai định dạng')
             continue
-        text, label = m.groups()
-        rows.append({'text': unquote_text(text), 'label': label.strip()})
+        text, page, label = m.groups()
+        rows.append({'text': unquote_text(text), 'page': page, 'label': label.strip()})
     return pd.DataFrame(rows, columns=COLUMNS)

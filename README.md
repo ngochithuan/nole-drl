@@ -1,6 +1,16 @@
 # soda-tdtu
 
-Current accuracy: 0.8983050847457628
+Accuracy: 
+
+0.8983050847457628
+0.8840579710144928            FEEE
+0.9078947368421053            FSS
+0.83
+0.8901098901098901            khudtdt (now)
+0.8888888888888888            Khoa.XHNV.TDTU
+0.8834951456310680            laodongvacongdoan
+0.9082568807339450            K.MTBHLD
+
 
 ## Stack
 ReactJS, Python
@@ -16,11 +26,9 @@ Deploy:
   DB + Backend: Supabase
 
 ## Note
-true:  10 posts
-
-maybe:  8
-
-false: 15
+true:  10 3
+maybe:  8 4
+false: 15 15
 
 ## Setup
 ```bash
