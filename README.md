@@ -12,6 +12,10 @@ Accuracy:
 0.9082568807339450  K.MTBHLD
 0.8918918918918919  MTCN (too few post, consider remove from page list)
 0.8632478632478633  qtkd.tdt
+0.8559322033898306  finance.tdtu.edu.vn (thuần share, vote ban)
+                    ttk.tdtu (thuần share, ban)
+0.8709677419354839  khoaduoctdtu
+0.8692307692307693  tdtu.tmot
 
 ## Stack
 ReactJS, Python
