@@ -16,6 +16,11 @@ Accuracy:
                     ttk.tdtu (thuần share, ban)
 0.8709677419354839  khoaduoctdtu
 0.8692307692307693  tdtu.tmot
+0.8865248226950354  pcthssv.tdtu
+0.8590604026845637  it.tdtu
+0.8709677419354839
+0.8742138364779874  doanhoitcnh.tdt.edu.vn (khong lay post)
+0.874251497005988   fbaconnections
 
 ## Stack
 ReactJS, Python
