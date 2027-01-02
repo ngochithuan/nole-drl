@@ -21,6 +21,7 @@ Accuracy:
 0.8709677419354839
 0.8742138364779874  doanhoitcnh.tdt.edu.vn (khong lay post)
 0.874251497005988   fbaconnections
+0.872093023255814   KhoaToanThongKeTDTU
 
 ## Stack
 ReactJS, Python
