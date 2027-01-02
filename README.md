@@ -43,9 +43,20 @@ false: 15 15
 
 ## Todo
 
-1. Xem lại 11 bài true → false trong dataset.
-2. Xem 41 bài maybe → false và tìm điểm chung để làm rõ quy tắc gán nhãn.
-3. Đưa vào chạy thử với ngưỡng 0.6, rồi lấy các bài đoán sai ngoài thực tế thêm vào dataset.
+Core
+- [x] Dataset (true/false/maybe)
+- [x] Classifier
+- [ ] Log after GetPost
+- [ ] GetPost from last time
+- [ ] "Maybe" post catagory
+
+# Addition
+- [ ] Bookmark
+- [ ] Mark as done
+- [ ] Report
+
+- [ ] Feedback page
+- [ ] Discord server
 
 ## Setup
 ```bash
